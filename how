@@ -1,0 +1,9 @@
+[33mcommit 911a6153c751c6d0e5cb4bdac74c50e9ddbb350a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Carlos <carlosmariodiazmoscoso@gmail.com>
+Date:   Wed Dec 2 23:49:41 2026 -0600
+
+    Actualizo practicas
+
+ docs/Practicas/P2.md        | 4 [32m+++[m[31m-[m
+ docs/Practicas/Practica1.md | 4 [32m+++[m[31m-[m
+ 2 files changed, 6 insertions(+), 2 deletions(-)
