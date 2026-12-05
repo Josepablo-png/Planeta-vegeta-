@@ -118,7 +118,7 @@ Cuando una pieza tiene candados existen varias formas de resolverlo: dividir el 
 
 ## Fundición en estaño
 
-Como complemento, se realizó una fundición en arena. Primero se compactó la arena dentro de una caja de moldeo para formar la cavidad de la pieza. Después se fundió el estaño en un crisol dentro del horno, se retiró con pinzas y se vertió en el molde. Al enfriarse, se abrió el molde y se obtuvo una pieza metálica con relieves, que conserva una superficie rugosa propia de este proceso.
+Como complemento, se realizó una fundición en arena. Por falta de tiempo no se armó el molde completo: solo se compactó la arena dentro de una caja de moldeo para darle forma a una de las mitades de la pieza. Después se fundió el estaño en un crisol dentro del horno, se retiró con pinzas y se vertió únicamente en esa mitad hasta llenarla. Al enfriarse, se retiró la pieza de la arena y se obtuvo una pieza metálica que reproduce solo la mitad de la figura, con relieves en la cara que estuvo en contacto con el molde y una superficie rugosa propia de este proceso.
 
 Durante la fundición se utilizó equipo de protección, ya que el metal fundido alcanza temperaturas muy altas. También es importante que la arena esté seca, porque la humedad puede provocar salpicaduras de metal al momento del vaciado.
 
