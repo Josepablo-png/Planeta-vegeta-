@@ -17,9 +17,6 @@
 
 En el Proyecto 1 el carro se manejaba con un control de Xbox. En el Proyecto Final **nadie lo maneja: el carro juega solo**. Una cámara fija sobre la cancha ve el carro y la pelota, la laptop decide qué hacer y le manda al carro las velocidades de cada rueda por Bluetooth. Es una versión simplificada (1 contra 1) de la categoría IEEE Very Small Size Soccer (VSSS) de la LARC, usando el mismo carro que construimos en el Proyecto 1.
 
-![Niveles del Proyecto Final](../recursos/imgs/PF_niveles.jpg)
-*Figura 1. Niveles de logro del Proyecto Final (fuente: presentación "Visión 101: Aplicaciones proyecto").*
-
 | Nivel | El carro logra… |
 |---|---|
 | N1 · Navegar | Llegar solo a un marcador objetivo (ID 0) y detenerse |
@@ -40,9 +37,6 @@ flowchart LR
     C --> D["Motores izquierdo<br/>y derecho"]
     D -. "el carro se mueve<br/>y la cámara vuelve a medir" .-> A
 ```
-
-![La cámara como sensor](../recursos/imgs/PF_lazo_camara.jpg)
-*Figura 2. La cámara como sensor del lazo de control (fuente: presentación del curso).*
 
 | Parte | Qué hace en nuestro proyecto |
 |---|---|
@@ -66,13 +60,13 @@ Cada carro lleva un marcador ArUco del diccionario `DICT_4X4_50`. Al nuestro le 
 
 <figure markdown>
   ![Marcador ArUco ID 3](../recursos/imgs/PF_aruco_id3.png){ width="220" }
-  <figcaption>Figura 3. Nuestro marcador: ArUco DICT_4X4_50, ID 3.</figcaption>
+  <figcaption>Figura 1. Nuestro marcador: ArUco DICT_4X4_50, ID 3.</figcaption>
 </figure>
 
 De un solo marcador se obtienen tres cosas: **identidad** (el ID), **posición** (el centro, promedio de las 4 esquinas) y **orientación** (el *heading*, ángulo del vector centro → punto medio del borde superior).
 
 ![Pose con ArUco](../recursos/imgs/PF_pose_aruco.jpg)
-*Figura 4. Cómo se obtiene la pose del carro con las esquinas del marcador (fuente: presentación del curso).*
+*Figura 2. Cómo se obtiene la pose del carro con las esquinas del marcador (fuente: presentación "Visión 101: Aplicaciones proyecto").*
 
 Además, el programa usa el tamaño real del marcador para medir **cuántos píxeles mide un centímetro**. Así todas las distancias del control se configuran en cm y sirven igual aunque la cámara esté a otra altura (por ejemplo, la cámara de la competencia):
 
@@ -84,8 +78,16 @@ $$
 
 La pelota no lleva marcador, así que se detecta por color en el espacio **HSV**, que separa el color (H) del brillo (V) y aguanta mejor los cambios de luz.
 
-![Pipeline de la pelota](../recursos/imgs/PF_pipeline_pelota.jpg)
-*Figura 5. Pipeline de la imagen al centro de la pelota (fuente: presentación del curso).*
+```mermaid
+flowchart LR
+    A["Cuadro<br/>(BGR)"] --> B["Suavizado<br/>y HSV"]
+    B --> C["Máscara verde<br/>inRange"]
+    C --> D["Cierre<br/>(rellena huecos)"]
+    D --> E["Apertura<br/>(quita ruido)"]
+    E --> F["Contornos<br/>¿es redondo?"]
+    F -- sí --> G["Centro (x, y)<br/>de la pelota"]
+    F -- no --> H["Se descarta<br/>(se dibuja en gris)"]
+```
 
 Nuestro pipeline:
 
@@ -102,7 +104,7 @@ Para no ajustar los rangos a mano, el programa tiene **autocalibración**: con u
 ### Errores
 
 ![Errores](../recursos/imgs/PF_errores.jpg)
-*Figura 6. Error de distancia y error de ángulo (fuente: presentación del curso).*
+*Figura 3. Error de distancia y error de ángulo (fuente: presentación "Visión 101: Aplicaciones proyecto").*
 
 Con la pose del carro \((x_c, y_c, \theta)\) y el punto objetivo \((x_o, y_o)\):
 
@@ -122,8 +124,26 @@ $$
 \text{izq} = v - w \qquad \text{der} = v + w
 $$
 
-![Tracción diferencial](../recursos/imgs/PF_traccion_diferencial.jpg)
-*Figura 7. Tracción diferencial: el carro gira por la diferencia de velocidad entre ruedas (fuente: presentación del curso).*
+El carro no tiene dirección: lleva un motor por rueda y gira por la diferencia de velocidad entre ellas. Si las dos ruedas van igual, avanza recto; si una va más rápido, gira hacia el lado de la más lenta.
+
+En cada cuadro, el control decide así (niveles N1 y N2):
+
+```mermaid
+flowchart TD
+    A["Pose del carro y<br/>punto objetivo"] --> B["Calcular e_dist y e_ang"]
+    B --> C{"¿Cerca del objetivo?<br/>(e_dist < UMBRAL_LLEGADA)"}
+    C -- no --> D["w = PID giro(e_ang)<br/>v = PID avance(e_dist)<br/>v se reduce si está chueco"]
+    C -- sí --> E{"¿De frente?<br/>(e_ang < ANG_LLEGADA)"}
+    E -- no --> F["v = 0<br/>solo gira para alinearse"]
+    E -- sí --> G{"¿Nivel?"}
+    G -- N1 --> H["Alto: M,0,0"]
+    G -- N2 --> I["Empuja a VEL_EMPUJE<br/>corrigiendo el giro"]
+    D --> J["izq = v − w<br/>der = v + w"]
+    F --> J
+    I --> J
+    J --> K["Enviar M,izq,der"]
+    H --> K
+```
 
 Mejoras que le agregamos al control básico:
 
@@ -306,4 +326,4 @@ Para mí lo más interesante fue ver cómo todo lo que vimos en el semestre se j
 
 Lo que más me sorprendió fue lo mucho que influye el ambiente en un sistema con cámara: la luz cambiaba los colores de la pelota y la red cambiaba si el carro podía o no recibir comandos. Por eso me pareció muy útil que el programa pudiera calibrar la pelota con un clic y guardar la calibración. También aprendí a trabajar con más paciencia, porque muchas veces el problema no estaba donde creíamos, como pasó con los cables mal soldados. Me hubiera gustado que en el torneo saliera bien, pero el proyecto me dejó claro cómo se integran la mecánica, la electrónica y la programación en un robot autónomo.
 
-*Nota: se utilizó IA como apoyo para la estructura y redacción de este reporte. Las imágenes marcadas como "presentación del curso" provienen de la presentación "Visión 101: Aplicaciones proyecto" de la materia.*
+*Nota: se utilizó IA como apoyo para la estructura y redacción de este reporte. Las figuras 2 y 3 provienen de la presentación "Visión 101: Aplicaciones proyecto" de la materia.*
