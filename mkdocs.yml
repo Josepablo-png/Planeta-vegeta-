@@ -80,5 +80,6 @@ nav:
   - "Proyectos":
       - "Proyecto 1": Proyectos/Proyecto1.md
       - "Codigo Proyecto 1": Proyectos/READMEProyecto.md
+      - "Carro Autónomo": Proyectos/CarroAutonomo.md
   - "Reflexiones":
       - "Vision Mecatronica": Reflexiones/VisionMecatronica.md
