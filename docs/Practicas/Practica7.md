@@ -12,141 +12,27 @@ En esta práctica comparamos dos formas de controlar un sistema:
 
 ## 2. Marco teórico
 
-### ¿Qué es controlar?
+**Lazo abierto:** el controlador manda una acción sin medir el resultado. Es simple y no necesita sensor, pero si algo cambia (el piso, la carga, la batería), el resultado cambia y el sistema no se entera. Esos cambios se llaman **perturbaciones**.
 
-Controlar es lograr que un sistema se comporte como queremos, aunque cambien las condiciones a su alrededor. Todo sistema de control tiene cuatro elementos:
-
-| Elemento | Qué es | Ejemplo: cruise control de un auto |
-|---|---|---|
-| Referencia (setpoint) | El valor deseado | Velocidad deseada |
-| Sensor | Mide lo que realmente pasa | Velocímetro |
-| Controlador | Decide cuánto actuar | Computadora del auto |
-| Actuador | Ejecuta la acción | Acelerador y motor |
-
-$$
-\text{error} = \text{valor deseado} - \text{valor medido}
-$$
-
-Por ejemplo, si se desea 100 y se mide 90, el error es 10.
-
-### Lazo abierto
-
-El controlador manda una acción **sin medir el resultado**: ejecuta la "receta" y confía en que salga bien. Es como caminar 10 pasos en línea recta con los ojos cerrados.
-
-```mermaid
-flowchart LR
-    A["Referencia"] --> B["Controlador"] --> C["Actuador"] --> D["Salida"]
-```
-
-Ejemplos: un tostador de tiempo fijo, un riego por temporizador, o el carro haciendo una secuencia por tiempos con PWM fijo.
-
-### Perturbaciones
-
-Una perturbación es cualquier cambio que afecta al sistema sin que nadie lo haya pedido. En lazo abierto el controlador no se entera y no puede compensarla.
-
-| Perturbación | Qué cambia | Efecto en el carro |
-|---|---|---|
-| Tipo de piso | La fricción con las ruedas | En piso liso avanza más; en piso rugoso avanza menos |
-| Nivel de batería | El voltaje de los motores | Con batería baja, el mismo PWM da menos velocidad |
-| Carga | El peso que mueve el carro | Con más peso acelera más lento y se detiene en otro punto |
-
-Además, dos motores nunca son idénticos: aun en las mismas condiciones, uno gira un poco más rápido y el carro se desvía.
-
-### Lazo cerrado
-
-Un **sensor mide la salida** y la regresa para compararla con la referencia (retroalimentación). Con esa comparación se calcula el error y el controlador corrige. Es como caminar hacia una marca con los ojos abiertos: los ojos son el sensor, el cerebro el controlador y las piernas el actuador.
-
-```mermaid
-flowchart LR
-    A["Referencia"] --> B(("Comparador<br/>ref − medida"))
-    B -- "error" --> C["Controlador"] --> D["Actuador"] --> E["Salida"]
-    E --> F["Sensor"]
-    F -- "medida" --> B
-```
+**Lazo cerrado:** un sensor mide la salida y la compara con la referencia. La diferencia es el **error** (valor deseado − valor medido), y con él el controlador corrige.
 
 | | Lazo abierto | Lazo cerrado |
 |---|---|---|
 | ¿Mide la salida? | No | Sí |
 | ¿Corrige perturbaciones? | No | Sí |
-| ¿Requiere sensor? | No | Sí |
-| Complejidad | Baja | Mayor |
 | Riesgo | Resultado impredecible si algo cambia | Oscilaciones si está mal ajustado |
 
-### Controlador PID
-
-El PID decide **cuánto corregir** a partir del error. Su salida es la suma de tres componentes:
+El **controlador PID** decide cuánto corregir sumando tres componentes:
 
 $$
 u = K_p \cdot e \;+\; K_i \int e\,dt \;+\; K_d \frac{de}{dt}
 $$
 
-donde \(u\) es lo que se manda al actuador (por ejemplo, un valor de PWM).
+- **Kp (Proporcional):** responde al error actual. Al aumentarlo, el sistema reacciona más rápido, aunque puede oscilar más.
+- **Ki (Integral):** acumula el error a lo largo del tiempo y ayuda a eliminar el error permanente.
+- **Kd (Derivativo):** mira qué tan rápido cambia el error; reduce el sobreimpulso y estabiliza la respuesta.
 
-| Componente | Mira… | Aporta… | Si se exagera… | Analogía |
-|---|---|---|---|---|
-| **P** (proporcional) | El presente: el error de ahora | Rapidez, reacción directa | Oscilaciones o inestabilidad | El volante: más desviación, más giro |
-| **I** (integral) | El pasado: el error acumulado | Elimina el error permanente | Sobreimpulso y *windup* | Viento lateral: seguir corrigiendo hasta llegar |
-| **D** (derivativa) | El futuro: hacia dónde va el error | Suaviza y frena | Respuesta nerviosa por el ruido | Semáforo: frenar antes de llegar |
-
-!!! warning "Windup"
-    Si el actuador ya está al máximo, la integral sigue acumulando error. Al llegar a la meta, ese acumulado tarda en "descargarse" y el sistema se pasa. Se evita limitando el valor máximo de la integral (**anti-windup**).
-
-Combinaciones comunes: **P** reacciona rápido pero deja error permanente; **PI** elimina ese error a costa de más sobreimpulso; **PID** además amortigua las oscilaciones.
-
-### Métricas de la respuesta a un escalón
-
-Un **escalón** es un cambio repentino de la referencia, por ejemplo de 0 a 1. Es la forma estándar de evaluar un controlador.
-
-| Métrica | Qué mide | Se busca |
-|---|---|---|
-| Sobreimpulso | Cuánto se pasa la salida de la referencia, en %. Si la referencia es 1 y el máximo es 1.2, es 20 % | Bajo |
-| Tiempo de establecimiento | Cuánto tarda la salida en quedar dentro de una banda de **±5 %** alrededor de la referencia sin volver a salir | Corto |
-| Error permanente | Diferencia entre la referencia y el valor donde se estabiliza la salida | Cercano a cero |
-
-### Sintonía: una perilla a la vez
-
-La receta para ajustar las ganancias es **P → D → I**, cambiando una sola a la vez:
-
-1. **Solo P:** con Ki = 0 y Kd = 0, subir Kp hasta que reaccione rápido sin oscilar demasiado.
-2. **Agregar D:** subir Kd hasta que se amortigüen las oscilaciones.
-3. **Agregar I:** subir Ki poco a poco hasta que desaparezca el error permanente.
-4. **Probar y registrar:** medir las tres métricas y anotar cada intento.
-
-| Si se observa… | Ajuste |
-|---|---|
-| Respuesta lenta | Subir Kp |
-| Oscila demasiado | Bajar Kp o subir Kd |
-| Se queda por debajo de la referencia | Subir Ki, poco a poco |
-| Sobreimpulso grande | Bajar Ki o subir Kd |
-| Respuesta nerviosa | Bajar Kd |
-
-### PID en código
-
-En un microcontrolador, el PID se calcula en cada ciclo midiendo el tiempo `dt` que pasó desde el ciclo anterior:
-
-```cpp
-float kp = 3.0, ki = 1.0, kd = 1.0;
-float integral = 0, errorAnterior = 0;
-unsigned long tAnterior = 0;
-
-float calcularPID(float referencia, float medida) {
-  unsigned long ahora = millis();
-  float dt = (ahora - tAnterior) / 1000.0;      // segundos
-  tAnterior = ahora;
-  if (dt <= 0) dt = 0.001;
-
-  float error = referencia - medida;
-  integral += error * dt;
-  integral = constrain(integral, -100, 100);    // anti-windup
-  float derivada = (error - errorAnterior) / dt;
-  errorAnterior = error;
-
-  float u = kp * error + ki * integral + kd * derivada;
-  return constrain(u, 0, 255);                  // rango real del PWM
-}
-```
-
-Tres cuidados: limitar la integral (anti-windup), limitar la salida al rango del actuador y empezar con ganancias pequeñas.
+Para evaluar la respuesta se usan tres métricas: el **sobreimpulso** (cuánto se pasa de la referencia, en %), el **tiempo de establecimiento** (cuánto tarda en quedar dentro de ±5 % de la referencia) y el **error permanente** (la diferencia final con la referencia).
 
 ## 3. Procedimiento
 
