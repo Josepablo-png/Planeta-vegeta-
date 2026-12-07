@@ -9,10 +9,14 @@ Durante la clase, el profesor nos explicó cómo funciona el escáner 3D y cuál
 ## Escaneo de rostros
 
 A lo largo de la semana realizamos los escaneos 3D de todos los integrantes del equipo. En mi caso, el proceso fue un poco complicado debido a mi cabello y a las condiciones de iluminación que había al momento de realizar el escaneo. Sin embargo, finalmente logramos corregir los detalles dentro del programa y obtener un modelo adecuado.
+![Micrometro](../recursos/imgs/yomero.jpg){loading=lazy}
+![Micrometro](../recursos/imgs/Yomro2.jpg){loading=lazy}
 
 ## Diseño y fabricación de la catapulta
 
 Después de realizar los escaneos, diseñamos e imprimimos la catapulta utilizando impresión 3D. Durante el proceso de fabricación tuvimos algunos problemas, ya que ciertas partes presentaron fallas y llegaron a romperse, lo que dificultó el armado y funcionamiento de nuestra catapulta.
+![Micrometro](../recursos/imgs/Catapulta1.jpg){loading=lazy}
+![Micrometro](../recursos/imgs/Catapulta%202.jpg){loading=lazy}
 
 ## Conclusión
 
