@@ -116,6 +116,12 @@ Las tres métricas mejoraron. Esto demuestra que una ganancia proporcional más 
 !!! success "Elegimos Kp = 3, Ki = 1, Kd = 1"
     Fue el mejor de los dos intentos en las tres métricas: menor sobreimpulso (15.42 %), menor tiempo de establecimiento (7.1 s) y menor error permanente (0.001662). Aún se podría mejorar, por ejemplo subiendo un poco Kd para reducir más el sobreimpulso, siguiendo la receta de sintonía.
 
-## 8. Conclusión
+## 8. Video de la práctica
+
+<iframe width="315" height="560" src="https://www.youtube.com/embed/yJoOEo70V0Q" title="Práctica 7: Lazo abierto y lazo cerrado" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+[Ver el video en YouTube](https://www.youtube.com/shorts/yJoOEo70V0Q)
+
+## 9. Conclusión
 
 La Parte A mostró el principal problema del lazo abierto: con la misma secuencia, el carro terminó hasta 10.2 cm más corto solo por cambiar el piso y el peso, porque no tenía forma de medir y corregir. La Parte B mostró cómo el lazo cerrado con PID sí puede corregir, pero que sus ganancias se tienen que ajustar con cuidado. Al reducir Kp de 5 a 3, manteniendo Ki y Kd iguales, conseguimos una respuesta más controlada, con menos sobreimpulso, menos oscilaciones y un error permanente menor. Ajustar un PID es encontrar el equilibrio entre rapidez, estabilidad y precisión.
