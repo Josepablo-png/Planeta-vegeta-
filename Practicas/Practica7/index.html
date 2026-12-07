@@ -1,0 +1,2050 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Curso de Introducción a la Mecatrónica — IBERO Puebla">
+      
+      
+      
+      
+        <link rel="prev" href="../Practica6/">
+      
+      
+        <link rel="next" href="../Practicas1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Practica 7 - Introducción a la Mecatrónica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-7-lazo-abierto-lazo-cerrado-y-control-pid" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-header__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a la Mecatrónica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practica 7
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-nav__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a la Mecatrónica
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SobreMi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre Mí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practica6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 7
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proposito-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Propósito de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-marco-teorico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Marco teórico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-procedimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Procedimiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Procedimiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-lazo-abierto-con-el-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A: lazo abierto con el carro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-lazo-cerrado-con-la-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B: lazo cerrado con la demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tablas-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tablas de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tablas de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-lazo-abierto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A: lazo abierto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-lazo-cerrado-demo-pid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B: lazo cerrado (demo PID)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-analisis-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Análisis de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Análisis de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-observaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Observaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-parametros-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Parámetros finales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-video-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Video de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Conclusión
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practicas-Oliver-Jose-Pablo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practicas-Oliver-Jose-Pablo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Practicas6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PFC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Final: Catapulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PIJP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto de Ingenieria I Jose Pablo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practicas-Oliver-Carlos-Mario
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practicas-Oliver-Carlos-Mario
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PICM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto de Ingenieria I Carlos Mario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PracticasCarl6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proyectos/ProyectoFinalCatapulta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Final Catapulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyectos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyectos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proyectos/Proyecto1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proyectos/READMEProyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codigo Proyecto 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proyectos/CarroAutonomo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carro Autónomo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflexiones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reflexiones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reflexiones/VisionMecatronica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision Mecatronica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proposito-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Propósito de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-marco-teorico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Marco teórico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-procedimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Procedimiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Procedimiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-lazo-abierto-con-el-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A: lazo abierto con el carro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-lazo-cerrado-con-la-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B: lazo cerrado con la demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tablas-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tablas de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tablas de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-lazo-abierto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A: lazo abierto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-lazo-cerrado-demo-pid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B: lazo cerrado (demo PID)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-analisis-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Análisis de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Análisis de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-observaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Observaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-parametros-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Parámetros finales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-video-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Video de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Conclusión
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practica-7-lazo-abierto-lazo-cerrado-y-control-pid">Práctica 7: Lazo abierto, lazo cerrado y control PID</h1>
+<h2 id="1-proposito-de-la-practica">1. Propósito de la práctica</h2>
+<p>En esta práctica comparamos dos formas de controlar un sistema:</p>
+<ul>
+<li><strong>Lazo abierto (Parte A):</strong> programamos el carro para que hiciera siempre la misma secuencia por tiempos con PWM fijo y medimos qué tan distinto quedaba al cambiar el piso y la carga.</li>
+<li><strong>Lazo cerrado con PID (Parte B):</strong> usamos la demo interactiva para ajustar las ganancias Kp, Ki y Kd y observamos cómo cambian el sobreimpulso, el tiempo de establecimiento y el error permanente.</li>
+</ul>
+<div class="admonition abstract">
+<p class="admonition-title">Idea principal</p>
+<p>En el Proyecto 1 quien corregía al carro era el piloto. Si el propio sistema puede <strong>medir</strong> lo que pasa y <strong>compararlo</strong> con lo que se desea, puede corregirse solo. Eso es el control, y el PID es una de las formas más usadas de lograrlo.</p>
+</div>
+<h2 id="2-marco-teorico">2. Marco teórico</h2>
+<p><strong>Lazo abierto:</strong> el controlador manda una acción sin medir el resultado. Es simple y no necesita sensor, pero si algo cambia (el piso, la carga, la batería), el resultado cambia y el sistema no se entera. Esos cambios se llaman <strong>perturbaciones</strong>.</p>
+<p><strong>Lazo cerrado:</strong> un sensor mide la salida y la compara con la referencia. La diferencia es el <strong>error</strong> (valor deseado − valor medido), y con él el controlador corrige.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lazo abierto</th>
+<th>Lazo cerrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Mide la salida?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Corrige perturbaciones?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Riesgo</td>
+<td>Resultado impredecible si algo cambia</td>
+<td>Oscilaciones si está mal ajustado</td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>controlador PID</strong> decide cuánto corregir sumando tres componentes:</p>
+<div class="arithmatex">\[
+u = K_p \cdot e \;+\; K_i \int e\,dt \;+\; K_d \frac{de}{dt}
+\]</div>
+<ul>
+<li><strong>Kp (Proporcional):</strong> responde al error actual. Al aumentarlo, el sistema reacciona más rápido, aunque puede oscilar más.</li>
+<li><strong>Ki (Integral):</strong> acumula el error a lo largo del tiempo y ayuda a eliminar el error permanente.</li>
+<li><strong>Kd (Derivativo):</strong> mira qué tan rápido cambia el error; reduce el sobreimpulso y estabiliza la respuesta.</li>
+</ul>
+<p>Para evaluar la respuesta se usan tres métricas: el <strong>sobreimpulso</strong> (cuánto se pasa de la referencia, en %), el <strong>tiempo de establecimiento</strong> (cuánto tarda en quedar dentro de ±5 % de la referencia) y el <strong>error permanente</strong> (la diferencia final con la referencia).</p>
+<h2 id="3-procedimiento">3. Procedimiento</h2>
+<h3 id="parte-a-lazo-abierto-con-el-carro">Parte A: lazo abierto con el carro</h3>
+<ol>
+<li>Programamos el carro con una secuencia por tiempos y PWM fijo, la misma para todas las pruebas.</li>
+<li>Hicimos la primera medición en el piso del salón, sin peso, como referencia.</li>
+<li>Repetimos la misma secuencia cambiando el tipo de piso y agregando peso al carro.</li>
+<li>En cada prueba medimos en centímetros dónde terminaba el carro y lo registramos.</li>
+</ol>
+<h3 id="parte-b-lazo-cerrado-con-la-demo">Parte B: lazo cerrado con la demo</h3>
+<ol>
+<li>Iniciamos la simulación con una referencia de 1 (un escalón de 0 a 1).</li>
+<li>Establecimos las primeras ganancias: Kp = 5, Ki = 1 y Kd = 1.</li>
+<li>Registramos el sobreimpulso, el tiempo de establecimiento y el error permanente.</li>
+<li>En el segundo intento bajamos Kp de 5 a 3, manteniendo Ki y Kd iguales.</li>
+<li>Comparamos ambos intentos y elegimos los parámetros finales.</li>
+</ol>
+<h2 id="4-tablas-de-resultados">4. Tablas de resultados</h2>
+<h3 id="parte-a-lazo-abierto">Parte A: lazo abierto</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Medición</th>
+<th>Condición</th>
+<th>Peso</th>
+<th style="text-align: center;">Medición (cm)</th>
+<th style="text-align: center;">Diferencia vs. salón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Piso del salón (referencia)</td>
+<td>Sin peso</td>
+<td style="text-align: center;">51.5</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Alfombra rugosa</td>
+<td>Sin peso</td>
+<td style="text-align: center;">45.6</td>
+<td style="text-align: center;">−5.9 cm (−11.5 %)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Metal rugoso</td>
+<td>Con peso</td>
+<td style="text-align: center;">42.5</td>
+<td style="text-align: center;">−9.0 cm (−17.5 %)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Piso de cemento</td>
+<td>Doble de peso</td>
+<td style="text-align: center;">41.3</td>
+<td style="text-align: center;">−10.2 cm (−19.8 %)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>xychart-beta
+    title "Misma secuencia, distinto resultado"
+    x-axis ["Salón", "Alfombra", "Metal + peso", "Cemento + doble peso"]
+    y-axis "Medición (cm)" 0 --&gt; 60
+    bar [51.5, 45.6, 42.5, 41.3]</code></pre>
+<h3 id="parte-b-lazo-cerrado-demo-pid">Parte B: lazo cerrado (demo PID)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Intento</th>
+<th style="text-align: center;">Kp</th>
+<th style="text-align: center;">Ki</th>
+<th style="text-align: center;">Kd</th>
+<th style="text-align: center;">Sobreimpulso (%)</th>
+<th style="text-align: center;">Tiempo de establecimiento (s)</th>
+<th style="text-align: center;">Error permanente</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">27.04</td>
+<td style="text-align: center;">8.03</td>
+<td style="text-align: center;">0.006245</td>
+<td>Rápida al inicio, pero se pasó hasta ≈ 1.27 y osciló varias veces</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">15.42</td>
+<td style="text-align: center;">7.10</td>
+<td style="text-align: center;">0.001662</td>
+<td>Más controlada, menos oscilaciones y más cerca de 1</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Respuesta del intento 1" loading="lazy" src="../../recursos/imgs/onda1.jpg" />
+<em>Figura 1. Respuesta del intento 1 (Kp = 5, Ki = 1, Kd = 1).</em></p>
+<p><img alt="Respuesta del intento 2" loading="lazy" src="../../recursos/imgs/Onda2.jpg" />
+<em>Figura 2. Respuesta del intento 2 (Kp = 3, Ki = 1, Kd = 1).</em></p>
+<h2 id="5-analisis-de-resultados">5. Análisis de resultados</h2>
+<h3 id="parte-a">Parte A</h3>
+<p>Con <strong>exactamente la misma secuencia</strong>, el carro no terminó en el mismo lugar. Conforme aumentó la fricción del piso y el peso, el resultado bajó de 51.5 cm a 41.3 cm, una diferencia de <strong>10.2 cm (casi 20 %)</strong>. La alfombra rugosa por sí sola ya redujo la medición 5.9 cm, y al agregar peso la diferencia siguió creciendo.</p>
+<p>Esto confirma lo que se vio en la teoría: en lazo abierto el carro no mide lo que pasa, así que no puede compensar las perturbaciones. El mismo comando no garantiza el mismo resultado.</p>
+<h3 id="parte-b">Parte B</h3>
+<p>Al bajar Kp de 5 a 3:</p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: center;">Intento 1</th>
+<th style="text-align: center;">Intento 2</th>
+<th style="text-align: center;">Cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sobreimpulso</td>
+<td style="text-align: center;">27.04 %</td>
+<td style="text-align: center;">15.42 %</td>
+<td style="text-align: center;">−11.62 puntos</td>
+</tr>
+<tr>
+<td>Tiempo de establecimiento</td>
+<td style="text-align: center;">8.03 s</td>
+<td style="text-align: center;">7.10 s</td>
+<td style="text-align: center;">−0.93 s</td>
+</tr>
+<tr>
+<td>Error permanente</td>
+<td style="text-align: center;">0.006245</td>
+<td style="text-align: center;">0.001662</td>
+<td style="text-align: center;">≈ 3.8 veces menor</td>
+</tr>
+</tbody>
+</table>
+<p>Las tres métricas mejoraron. Esto demuestra que una ganancia proporcional más alta no siempre es mejor: hace que el sistema reaccione más fuerte, pero también que se pase de la referencia y oscile más.</p>
+<h2 id="6-observaciones">6. Observaciones</h2>
+<p><strong>Parte A.</strong> En la alfombra y en el metal rugoso las ruedas tenían más fricción, y con peso el carro arrancaba más lento. Como no había ningún sensor, el carro seguía la secuencia igual sin darse cuenta de que estaba quedando en otro lugar.</p>
+<p><strong>Intento 1.</strong> La respuesta fue rápida al principio, pero presentó un sobreimpulso elevado, llegando aproximadamente a 1.27 cuando el valor deseado era 1. Después tuvo varias oscilaciones antes de estabilizarse.</p>
+<p><strong>Intento 2.</strong> Al reducir Kp la respuesta fue más controlada. El sobreimpulso fue menor, las oscilaciones disminuyeron y la gráfica se estabilizó más cerca del valor deseado y en menos tiempo.</p>
+<h2 id="7-parametros-finales">7. Parámetros finales</h2>
+<div class="admonition success">
+<p class="admonition-title">Elegimos Kp = 3, Ki = 1, Kd = 1</p>
+<p>Fue el mejor de los dos intentos en las tres métricas: menor sobreimpulso (15.42 %), menor tiempo de establecimiento (7.1 s) y menor error permanente (0.001662). Aún se podría mejorar, por ejemplo subiendo un poco Kd para reducir más el sobreimpulso, siguiendo la receta de sintonía.</p>
+</div>
+<h2 id="8-video-de-la-practica">8. Video de la práctica</h2>
+<iframe width="315" height="560" src="https://www.youtube.com/embed/yJoOEo70V0Q" title="Práctica 7: Lazo abierto y lazo cerrado" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p><a href="https://www.youtube.com/shorts/yJoOEo70V0Q">Ver el video en YouTube</a></p>
+<h2 id="9-conclusion">9. Conclusión</h2>
+<p>La Parte A mostró el principal problema del lazo abierto: con la misma secuencia, el carro terminó hasta 10.2 cm más corto solo por cambiar el piso y el peso, porque no tenía forma de medir y corregir. La Parte B mostró cómo el lazo cerrado con PID sí puede corregir, pero que sus ganancias se tienen que ajustar con cuidado. Al reducir Kp de 5 a 3, manteniendo Ki y Kd iguales, conseguimos una respuesta más controlada, con menos sobreimpulso, menos oscilaciones y un error permanente menor. Ajustar un PID es encontrar el equilibrio entre rapidez, estabilidad y precisión.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.sections"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
