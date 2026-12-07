@@ -9,6 +9,7 @@ Primero, elegimos una figura de la cual quisiéramos hacer nuestro molde, prefer
 Para hacer el molde, fue necesario crear dos rectángulos alrededor de la pieza y extruirlos hasta que solamente se pudiera ver la mitad de la figura, además de las paredes del molde. También agregamos geometrías que permitieran alinear correctamente ambas partes del molde al momento de unirlas.
 
 Una de las paredes debía cortar una pequeña parte de la figura para generar el orificio por donde posteriormente introduciríamos el material.
+![Micrometro](../recursos/imgs/Pato.jpg){loading=lazy}
 
 ## Contramolde
 
@@ -18,9 +19,13 @@ Posteriormente, preparamos la mezcla para elaborar el molde a partir del contram
 
 Una vez terminado el molde, preparamos la mezcla de resina para verterla en su interior. Unimos ambas mitades utilizando ligas y esperamos a que el material se secara para obtener nuestra figura.
 
+![Micrometro](../recursos/imgs/Imprenta1.jpg){loading=lazy}
+![Micrometro](../recursos/imgs/Imprenta%202.jpg){loading=lazy}
+
 ## Moldeo con arena y metal fundido
 
 Además, durante la misma clase, el profesor nos enseñó otra técnica para fabricar moldes utilizando arena y metal fundido. Realizamos dos figuras mediante este procedimiento y fuimos de los primeros equipos en conseguir sacar sus piezas.
+![Micrometro](../recursos/imgs/Imoprenta%204.jpg){loading=lazy}
 
 ## Conclusión
 
